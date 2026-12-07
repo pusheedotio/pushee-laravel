@@ -1,0 +1,87 @@
+{
+    "name": "pushee/laravel",
+    "description": "Send Laravel notifications as push notifications with Pushee, verify Pushee webhooks and compute identity hashes.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "notifications",
+        "notification-channel",
+        "pushee",
+        "push",
+        "apns",
+        "fcm"
+    ],
+    "homepage": "https://pushee.io/docs/laravel",
+    "authors": [
+        {
+            "name": "Pixel & Process UG (haftungsbeschränkt)",
+            "email": "info@pixelandprocess.de",
+            "homepage": "https://pushee.io"
+        }
+    ],
+    "support": {
+        "docs": "https://pushee.io/docs/laravel",
+        "issues": "https://github.com/pusheedotio/pushee-laravel/issues",
+        "source": "https://github.com/pusheedotio/pushee-laravel"
+    },
+    "require": {
+        "php": "^8.2",
+        "guzzlehttp/psr7": "^2.4",
+        "illuminate/contracts": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/http": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/notifications": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/support": "^11.0 || ^12.0 || ^13.0",
+        "pushee/pushee-php": "^1.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0 || ^10.0 || ^11.0",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5 || ^12.0"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../php",
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "pushee/pushee-php": "1.0.0"
+                }
+            }
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Pushee\\Laravel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Pushee\\Laravel\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Pushee\\Laravel\\PusheeServiceProvider"
+            ],
+            "aliases": {
+                "Pushee": "Pushee\\Laravel\\Facades\\Pushee"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:matrix": "bash bin/test-matrix.sh",
+        "analyse": "phpstan analyse"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": false
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

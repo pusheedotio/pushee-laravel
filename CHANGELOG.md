@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to `pushee/laravel` are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [semantic versioning](https://semver.org/).
+
+## [1.1.0]
+
+### Changed
+
+- `PusheeMessage::url($link)` sets the notification's `launch_url`, which the Pushee SDKs open when the notification is tapped. Before, it put the link into `data.deep_link`; pass the key (`url($link, 'deep_link')`) to keep that.
+
+## [1.0.0]
+
+### Added
+
+- `pushee` notification channel (`PusheeChannel`) with the fluent `PusheeMessage` builder for every field of `POST /api/v1/notifications`.
+- Routing with `routeNotificationForPushee()` (external ids, subscriber ids, segments, filters or a `PusheeRoute`), on-demand notifications and a configurable fallback to the model key.
+- Idempotency keys derived from the notification id and the recipient: queued retries never send twice.
+- `PusheeNotificationSent` and `PusheeNotificationFailed` events; failures also dispatch Laravel's `NotificationFailed`.
+- `Pushee` facade: direct sends, every SDK resource, several projects, `identityHash()`.
+- Optional webhook route with the `pushee.signature` middleware, de-duplication and `PusheeWebhookReceived` / `pushee.{type}` events.
+- Requests go through Laravel's HTTP client (`Http::fake()` works); waits use `Sleep` (`Sleep::fake()` works).
+- Supports Laravel 11, 12 and 13 (`composer test:matrix`).
