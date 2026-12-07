@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: Git ref to test (the release workflow passes the tag)
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ inputs.ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: PHP ${{ matrix.php }}, Laravel ${{ matrix.laravel }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: '8.2', laravel: '11', testbench: '9' }
+          - { php: '8.3', laravel: '11', testbench: '9' }
+          - { php: '8.2', laravel: '12', testbench: '10' }
+          - { php: '8.3', laravel: '12', testbench: '10' }
+          - { php: '8.4', laravel: '12', testbench: '10' }
+          - { php: '8.3', laravel: '13', testbench: '11' }
+          - { php: '8.4', laravel: '13', testbench: '11' }
+          - { php: '8.5', laravel: '13', testbench: '11' }
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref }}
+          path: laravel
+      # composer.json resolves pushee/pushee-php from ../php (a path repository), so the PHP SDK
+      # sits next to this package as it does where both are developed.
+      - uses: actions/checkout@v5
+        with:
+          repository: ${{ github.repository_owner }}/pushee-php
+          path: php
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+      - name: Validate composer.json
+        working-directory: laravel
+        run: composer validate --strict
+      - name: Install Laravel ${{ matrix.laravel }}
+        working-directory: laravel
+        run: |
+          # Laravel 11 is past its security support; Composer would refuse every 11.x release.
+          if [ "${{ matrix.laravel }}" = 11 ]; then composer config policy.advisories.block false; fi
+          composer require --dev --no-interaction --no-progress --no-update \
+            "laravel/framework:^${{ matrix.laravel }}.0" "orchestra/testbench:^${{ matrix.testbench }}.0"
+          composer update --no-interaction --no-progress --prefer-dist -W
+      - name: Static analysis
+        if: matrix.laravel == '13'
+        working-directory: laravel
+        run: composer analyse -- --no-progress
+      - name: Test
+        working-directory: laravel
+        run: composer test

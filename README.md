@@ -1,5 +1,7 @@
 # Pushee for Laravel
 
+[![CI](https://github.com/pusheedotio/pushee-laravel/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pusheedotio/pushee-laravel/actions/workflows/ci.yml)
+
 `pushee/laravel` sends Laravel notifications as push notifications through [Pushee](https://pushee.io), the push service. It adds:
 
 - the `pushee` notification channel with a fluent `PusheeMessage` builder for every option of the API,
