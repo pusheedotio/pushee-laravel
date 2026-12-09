@@ -2,6 +2,12 @@
 
 All notable changes to `pushee/laravel` are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [semantic versioning](https://semver.org/).
 
+## [1.1.1]
+
+### Fixed
+
+- Installs in new Laravel 13 applications, which come with `guzzlehttp/psr7` 3: the package now accepts `guzzlehttp/psr7` 2 or 3.
+
 ## [1.1.0]
 
 ### Changed
