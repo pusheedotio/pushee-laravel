@@ -2,6 +2,12 @@
 
 All notable changes to `pushee/laravel` are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [semantic versioning](https://semver.org/).
 
+## [1.1.2]
+
+### Changed
+
+- Tested with PHPUnit 13 on Laravel 11, 12 and 13. No API change.
+
 ## [1.1.1]
 
 ### Fixed
