@@ -11,19 +11,26 @@ use Illuminate\Support\Sleep;
 use Pushee\Identity;
 use Pushee\Laravel\Http\LaravelHttpClient;
 use Pushee\Pushee;
+use Pushee\Resources\Attributes;
 use Pushee\Resources\EmailContacts;
 use Pushee\Resources\Emails;
 use Pushee\Resources\Events;
 use Pushee\Resources\Imports;
+use Pushee\Resources\InAppMessages;
+use Pushee\Resources\Inbox;
 use Pushee\Resources\Journeys;
 use Pushee\Resources\LiveActivities;
+use Pushee\Resources\Media;
 use Pushee\Resources\Notifications;
+use Pushee\Resources\Recurrences;
 use Pushee\Resources\Segments;
 use Pushee\Resources\Sms;
+use Pushee\Resources\SubscriberOperations;
 use Pushee\Resources\Subscribers;
 use Pushee\Resources\Templates;
 use Pushee\Resources\Users;
 use Pushee\Resources\Webhooks;
+use Pushee\Resources\WhatsApp;
 
 /**
  * Builds one SDK client per configured project and forwards everything else to the default one
@@ -42,6 +49,13 @@ use Pushee\Resources\Webhooks;
  * @method EmailContacts emailContacts()
  * @method Journeys journeys()
  * @method LiveActivities liveActivities()
+ * @method Media media()
+ * @method Recurrences recurrences()
+ * @method InAppMessages inAppMessages()
+ * @method Inbox inbox()
+ * @method SubscriberOperations subscriberOperations()
+ * @method WhatsApp whatsapp()
+ * @method Attributes attributes()
  * @method array<string, mixed> ping()
  */
 class PusheeManager

@@ -2,6 +2,16 @@
 
 All notable changes to `pushee/laravel` are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [semantic versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-12
+
+### Added
+
+- The new resources of `pushee/pushee-php` 1.2 on the `Pushee` facade and `PusheeManager`: `media()` (image upload for `image()`), `recurrences()`, `inAppMessages()`, `inbox()`, `subscriberOperations()`, `whatsapp()` and `attributes()`, plus `notifications()->retryFailed()`, `users()->merge()` and `users()->consent()`.
+
+### Changed
+
+- Requires `pushee/pushee-php` ^1.2.
+
 ## [1.1.2]
 
 ### Changed

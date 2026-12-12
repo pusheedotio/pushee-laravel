@@ -26,6 +26,13 @@ use Pushee\Laravel\PusheeManager;
  * @method static \Pushee\Resources\EmailContacts emailContacts()
  * @method static \Pushee\Resources\Journeys journeys()
  * @method static \Pushee\Resources\LiveActivities liveActivities()
+ * @method static \Pushee\Resources\Media media()
+ * @method static \Pushee\Resources\Recurrences recurrences()
+ * @method static \Pushee\Resources\InAppMessages inAppMessages()
+ * @method static \Pushee\Resources\Inbox inbox()
+ * @method static \Pushee\Resources\SubscriberOperations subscriberOperations()
+ * @method static \Pushee\Resources\WhatsApp whatsapp()
+ * @method static \Pushee\Resources\Attributes attributes()
  * @method static array<string, mixed> ping()
  *
  * @see PusheeManager

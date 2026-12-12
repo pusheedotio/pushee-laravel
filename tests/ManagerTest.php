@@ -55,6 +55,14 @@ final class ManagerTest extends TestCase
         Http::assertSent(fn (Request $request): bool => $request->url() === 'https://pushee.io/api/v1/subscribers?external_id=user-42');
     }
 
+    public function test_the_facade_uploads_media(): void
+    {
+        Http::fake(['pushee.io/api/v1/media' => Http::response(['url' => 'https://pushee.io/media/01P/01F.png'], 201)]);
+
+        $this->assertSame('https://pushee.io/media/01P/01F.png', Pushee::media()->upload('iVBORw0KGgo='));
+        Http::assertSent(fn (Request $request): bool => $request->method() === 'POST' && $request['data'] === 'iVBORw0KGgo=');
+    }
+
     public function test_projects_have_their_own_client(): void
     {
         $manager = app(PusheeManager::class);

@@ -108,7 +108,8 @@ final class PusheeMessage implements Arrayable
     }
 
     /**
-     * An `https` image URL; the device downloads it.
+     * An `https` image URL; the device downloads it. To send an image of your own, upload it first:
+     * `->image(Pushee::media()->upload($contents))` (JPEG, PNG, GIF or WebP, at most 5 MiB).
      */
     public function image(?string $url): self
     {

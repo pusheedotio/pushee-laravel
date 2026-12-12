@@ -80,7 +80,7 @@ Without that method the model key is sent as external id (`routing.fallback` in 
 | `title()`, `body()` | `title`, `body` |
 | `localized($lang, $title, $body)` / `localized([...])` | `localized` |
 | `template($id)` | `template_id` |
-| `image($url)` | `image_url` |
+| `image($url)` (upload your own image with `Pushee::media()->upload()`, see [Facade](#facade)) | `image_url` |
 | `data([...])`, `with($key, $value)` | `data` |
 | `url($link)` (opened by the Pushee SDKs on a tap); `url($link, key: 'deep_link')` puts it into `data` instead | `launch_url` |
 | `action($id, $title)`, `actions([...])` | `actions` |
@@ -112,6 +112,7 @@ Failures are rethrown afterwards (so queued notifications retry) unless `throw_o
 ### Facade
 
 ```php
+use Illuminate\Support\Facades\Storage;
 use Pushee\Laravel\Facades\Pushee;
 
 Pushee::send(PusheeMessage::create('Maintenance tonight')->toAll());
@@ -119,7 +120,13 @@ Pushee::send(PusheeMessage::create('Welcome!'), to: 'user-42', idempotencyKey: '
 Pushee::notifications()->list(['status' => 'sent']);
 Pushee::project('marketing')->segments->list();
 Pushee::identityHash($user->uuid); // needs PUSHEE_IDENTITY_SECRET
+
+// An image of your own: upload it, then use the URL (JPEG, PNG, GIF or WebP, at most 5 MiB).
+$url = Pushee::media()->upload(Storage::get('promo/hero.png'));
+Pushee::send(PusheeMessage::create('New arrivals')->image($url)->toSegment('01JSEGMENT...'));
 ```
+
+Every resource of the [PHP SDK](https://pushee.io/docs/sdk-php) is there: `notifications()`, `media()`, `recurrences()`, `inAppMessages()`, `inbox()`, `templates()`, `segments()`, `subscribers()`, `subscriberOperations()`, `users()`, `attributes()`, `events()`, `webhooks()`, `imports()`, `sms()`, `whatsapp()`, `emails()`, `emailContacts()`, `journeys()` and `liveActivities()`.
 
 ### Webhooks
 
